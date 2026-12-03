@@ -2,38 +2,39 @@
  * =====================================================================
  *  実商品画像の一元管理
  * ---------------------------------------------------------------------
- *  商品ID -> 画像URL（またはローカルパス）のマッピング。
- *  ここに指定すると、アプリ内で自動的に <img> として表示されます。
- *  未指定、または画像の読み込みに失敗した場合は、容器タイプ別の
- *  SVGイラストに自動フォールバックするため、常に見た目が崩れません。
+ *  ■ 方法1（推奨）: 画像ファイルを置くだけ
+ *     src/assets/products/<商品ID>.<png|jpg|jpeg|webp>
+ *     例) src/assets/products/r1_drink.png
+ *     → 自動で読み込まれ、アプリに表示されます。ビルド時にバンドルされ、
+ *       モック（単体HTML / npm run build:mock）ではファイル内に埋め込まれるため、
+ *       オフラインの先方環境でも確実に表示されます。
  *
- *  ■ 実際の明治商品画像を使う方法（いずれか）
- *   1) 公式サイト等の画像URLを直接指定（例）:
- *        r1_drink: 'https://www.meiji.co.jp/takuhaimeiji/commodity/r1/img/xxxx.png',
- *   2) 画像ファイルを public/products/ に配置してパス指定（推奨・確実）:
- *        r1_drink: '/products/r1.png',
+ *  ■ 方法2: 画像URLを指定（下の PRODUCT_IMAGE_URLS）
+ *     外部URLを参照します。閲覧環境がオフラインの場合は表示されません。
  *
- *  ※ 商品画像の著作権は株式会社明治等に帰属します。利用許諾の範囲内で
- *     ご利用ください。商品ページの参考URLは README / products.ts を参照。
+ *  未指定・読み込み失敗時は、容器タイプ別のSVGイラストに自動フォールバックします。
+ *  ※ 商品画像の著作権は株式会社明治等に帰属します。利用許諾の範囲内でご利用ください。
  * =====================================================================
  */
-export const PRODUCT_IMAGES: Record<string, string> = {
-  // 例: 画像URL または /products/xxx.png を各商品IDに設定してください。
-  // r1_drink: '/products/r1.png',
-  // lg21_drink: '/products/lg21.png',
-  // pa3_drink: '/products/pa3.png',
-  // bulgaria_lb81: '/products/bulgaria.png',
-  // oishii_milk: '/products/oishii-milk.png',
-  // tanpact_milk: '/products/tanpact.png',
-  // greek: '/products/greek.png',
-  // meibalance: '/products/meibalance.png',
-  // nomu_yogurt: '/products/nomu-yogurt.png',
-  // lactoferrin: '/products/lactoferrin.png',
-  // r1_light: '/products/r1-light.png',
-  // amino_collagen: '/products/amino-collagen.png',
+
+const files = import.meta.glob<string>('../assets/products/*.{png,jpg,jpeg,webp}', {
+  eager: true,
+  import: 'default',
+})
+
+/** ファイル名（拡張子なし）= 商品ID として登録 */
+const FROM_FILES: Record<string, string> = Object.fromEntries(
+  Object.entries(files).map(([path, url]) => [
+    path.split('/').pop()!.replace(/\.[^.]+$/, ''),
+    url,
+  ]),
+)
+
+export const PRODUCT_IMAGE_URLS: Record<string, string> = {
+  // 例: r1_drink: 'https://www.meiji.co.jp/.../r1.png',
 }
 
-/** 商品の表示画像ソースを取得（マップ優先 → product.image） */
+/** 商品の表示画像ソースを取得（ファイル → URL指定 → product.image の順） */
 export function productImageSrc(id: string, fallback?: string): string | undefined {
-  return PRODUCT_IMAGES[id] || fallback || undefined
+  return FROM_FILES[id] || PRODUCT_IMAGE_URLS[id] || fallback || undefined
 }

@@ -865,7 +865,10 @@ button {
   max-height: 150px;
   max-width: 88%;
   object-fit: contain;
-  filter: drop-shadow(0 8px 14px rgba(33, 28, 30, 0.12));
+}
+/* 実写の商品画像: 白背景を背景色になじませる */
+.pimg {
+  mix-blend-mode: multiply;
 }
 .rank {
   position: absolute;
@@ -1165,7 +1168,6 @@ button {
   max-height: 200px;
   max-width: 70%;
   object-fit: contain;
-  filter: drop-shadow(0 14px 22px rgba(33, 28, 30, 0.18));
 }
 .modal__close {
   position: absolute;

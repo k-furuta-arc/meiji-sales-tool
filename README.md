@@ -52,7 +52,11 @@ npm run dev       # 開発サーバー起動（http://localhost:5173）
 npm run build     # 型チェック＋本番ビルド（dist/ に出力）
 npm run preview   # ビルド結果をローカル確認
 npm run typecheck # 型チェックのみ
+npm run build:mock # 先方共有用モック（単体HTML）を dist-mock/meiji-recommend-navi.html に書き出し
 ```
+
+`build:mock` で書き出したHTMLは、CSS・JS・**商品画像まですべて1ファイルに埋め込まれる**ため、
+ダブルクリックでどのブラウザでも開け、オフラインでも動作します（メール添付・Slack等でそのまま共有可）。
 
 静的サイトとして出力されるため、`dist/` を任意の静的ホスティング
 （社内サーバー、Netlify、GitHub Pages 等）へ配置して配信できます。
@@ -92,7 +96,7 @@ src/
   ※ `age` `concerns` など一部の設問idはロジックから参照しているため、id変更時は
   `src/logic/` を合わせて確認してください。
 - **商品を変える** … `src/data/products.ts` を編集（価格・容量・特長・悩み関連度など）。
-- **商品画像を設定する** … `src/data/productImages.ts` に実画像のURL／パスを指定。
+- **商品画像を設定する** … `src/assets/products/<商品ID>.png` を置くだけ（自動検出）。
 - **レコメンドの調整** … `src/logic/persona.ts`（ニーズ推定の重み）と
   `src/logic/recommend.ts`（スコア計算・組合せ生成）を編集。
 - **健康傾向レーダーの調整** … `src/logic/health.ts`（6軸の算出ロジック）を編集。
@@ -109,12 +113,12 @@ src/
   商品名は代表的なラインナップを参考にしたサンプルです。**価格・容量・栄養成分・
   機能性表示（特定保健用食品／機能性表示食品などの区分・届出表示）は説明用のダミー値**です。
   健康に関する表現は、薬機法・景品表示法等に配慮し、公式の表現に置き換える必要があります。
-- **商品画像**（`src/data/productImages.ts`）
-  実商品画像のURL／ローカルパスを**商品IDごとに1箇所で指定**すると、アプリが自動的に
-  `<img>` で表示します（**動的表示**）。未指定・読み込み失敗時は、容器タイプ別のSVGイラストに
-  自動フォールバックするため、常に見た目が崩れません。
-  - 画像URLを直接指定：`r1_drink: 'https://.../r1.png'`
-  - 画像ファイルを `public/products/` に配置してパス指定（推奨・確実）：`r1_drink: '/products/r1.png'`
+- **商品画像**（`src/assets/products/` ・ `src/data/productImages.ts`）
+  `src/assets/products/<商品ID>.png`（jpg/webp可）を**置くだけで自動的に読み込まれ**、
+  アプリに表示されます（**動的表示**）。取得元は同フォルダの `SOURCES.md` に記録しています。
+  未設定・読み込み失敗時は、容器タイプ別のSVGイラストに自動フォールバックするため、
+  常に見た目が崩れません。外部URLで指定したい場合は `productImages.ts` の
+  `PRODUCT_IMAGE_URLS` を利用します（オフラインでは表示されません）。
 
   公式サイトの参考URL（例）：
   `https://www.meiji.co.jp/takuhaimeiji/commodity/`（明治の宅配 商品一覧）、

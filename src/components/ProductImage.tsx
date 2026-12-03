@@ -19,6 +19,7 @@ export function ProductImage({ product, size = 130 }: { product: Product; size?:
         alt={product.name}
         loading="lazy"
         onError={() => setFailed(true)}
+        className="pimg"
         style={{ maxWidth: '100%', maxHeight: size, objectFit: 'contain', display: 'block' }}
       />
     )
