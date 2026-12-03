@@ -119,7 +119,7 @@ export function buildCombos(answers: Answers, recs: Recommendation[]): ComboSugg
       ?.product
 
   const foundational = (exclude: Set<string>): Product | undefined => {
-    for (const id of ['oishii_milk', 'bulgaria_lb81', 'nomu_yogurt']) {
+    for (const id of ['takuhai_milk', 'michitas', 'genki_premium']) {
       if (!exclude.has(id)) {
         const p = getProduct(id)
         if (p) return p
@@ -208,7 +208,7 @@ export function buildCombos(answers: Answers, recs: Recommendation[]): ComboSugg
       '家族で続ける習慣セット',
       CONCERNS.kids,
       'お子さまから大人まで、家族みんなで毎日続けやすい定番の組合せです。',
-      [getProduct('nomu_yogurt'), getProduct('oishii_milk')],
+      [getProduct('genki_premium'), getProduct('takuhai_milk')],
     )
   } else if (breakfast === 'rarely' || breakfast === 'sometimes') {
     const ex = new Set<string>()
@@ -219,7 +219,7 @@ export function buildCombos(answers: Answers, recs: Recommendation[]): ComboSugg
       '朝の習慣チャージセット',
       primary ?? CONCERNS.basic,
       '朝食代わりや朝の一杯に。手軽に栄養と体調管理を両立できる組合せです。',
-      [a, getProduct('tanpact_milk')],
+      [a, getProduct('michitas')],
     )
   }
 

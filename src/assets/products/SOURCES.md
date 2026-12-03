@@ -1,19 +1,33 @@
 # 商品画像の出典
 
-取得日: 2026-12-03 / 取得元: 明治公式サイト（www.meiji.co.jp）
+取得日: 2026-12-03 / 取得元: 明治の宅配 商品一覧 https://www.meiji.co.jp/takuhaimeiji/commodity/
 
-| product_id | 商品ページURL | 画像URL | 備考 |
-|---|---|---|---|
-| r1_drink | https://www.meiji.co.jp/takuhaimeiji/commodity/r1/ | https://www.meiji.co.jp/takuhaimeiji/assets/images/commodity/r1/R1_2.jpg | 宅配専用 R-1 ドリンクタイプEX |
-| r1_light | https://www.meiji.co.jp/products/probioticsyogurt/4902705096028.html | https://www.meiji.co.jp/products/probioticsyogurt/assets/img/4902705096028.jpg | 市販品 R-1ドリンクタイプ 低糖・低カロリー 112g（宅配版の画像なし） |
-| lg21_drink | https://www.meiji.co.jp/takuhaimeiji/commodity/probio/ | https://www.meiji.co.jp/takuhaimeiji/assets/images/commodity/probio/photo2.png | 宅配専用 LG21 ドリンクタイプEX |
-| pa3_drink | https://www.meiji.co.jp/products/probioticsyogurt/4902705096004.html | https://www.meiji.co.jp/products/probioticsyogurt/assets/img/4902705096004.jpg | 市販品 PA-3ドリンクタイプ 112g |
-| bulgaria_lb81 | https://www.meiji.co.jp/products/yogurt/4902705011625.html | https://www.meiji.co.jp/products/yogurt/assets/img/4902705011625.jpg | ブルガリアヨーグルトLB81プレーン 400g |
-| oishii_milk | https://www.meiji.co.jp/products/milk_drink/4902705126558.html | https://www.meiji.co.jp/products/milk_drink/assets/img/4902705126558.jpg | 明治おいしい牛乳 900ml（市販品） |
-| meibalance | https://www.meiji.co.jp/products/nutritional_products/49721546.html | https://www.meiji.co.jp/products/nutritional_products/assets/img/49721546.jpg | メイバランスMiniカップ ストロベリー味 125ml（代表フレーバー） |
-| nomu_yogurt | https://www.meiji.co.jp/products/yogurt/4902705130647.html | https://www.meiji.co.jp/products/yogurt/assets/img/4902705130647.jpg | ブルガリアのむヨーグルトLB81 ONE SHOT 120g（公式掲載中の最も近い品） |
-| amino_collagen | https://www.meiji.co.jp/products/beauty/4902777313696.html | https://www.meiji.co.jp/products/beauty/assets/img/4902777313696.jpg | アミノコラーゲン 196g（パウダー缶） |
+画像URLのベース: `https://www.meiji.co.jp/takuhaimeiji/assets/images/commodity/`
 
-未取得: lactoferrin, tanpact_milk, greek（公式サイト上に該当商品ページが見つからなかったため）
+| product_id | 商品ページ（/takuhaimeiji/commodity/〜） | 画像パス（ベース以下） |
+|---|---|---|
+| r1_drink | r1/ | r1/R1_2.jpg |
+| r1_cup | r1/ | r1/R1_1.jpg |
+| r1_gold | r1thegold/ | r1thegold/r-1thegold_1.jpg |
+| lg21_drink | probio/ | probio/photo2.png |
+| lg21_cup | probio/ | probio/photo.png |
+| takuhai_milk | takuhaimilk/ | takuhaimilk/photo.jpg |
+| genki_premium | genki_premium/ | genki_premium/photo.jpg |
+| michitas | takuhai-michitas/ | takuhai-michitas/photo.jpg |
+| soymilk | soymilk/ | soymilk/photo.jpg |
+| takuhai_coffee | takuhaicoffee/ | takuhaicoffee/photo.jpg |
+| itsutsuboshi | itsutsuboshi/ | itsutsuboshi/photo.png |
+| koresute_sarari | koresutesarari/ | koresutesarari/photo.jpg |
+| me_suimin | metosuimin_wsupport/ | metosuimin_wsupport/photo.jpg |
+| glucolla | glucolla/ | glucolla/photo.png |
+| sesamin | sesamin/ | sesamin/photo.jpg |
+| kurozu | vinegar/ | vinegar/photo.jpg |
+| prune_blend | pbrend/ | pbrend/photo.jpg |
+| vegetable | vegetable/ | vegetable/photo.jpg |
+| aojiru | greenjuice/ | greenjuice/photo.jpg |
+| asa_cheese | cheese/ | cheese/photo.jpg |
+| choco_koka | chocokoka/ | chocokoka/photo.jpg |
+| tofu | tofu/ | tofu/photo.jpg |
+| beef_curry | curry/ | curry/photo.jpg |
 
 画像の著作権は株式会社 明治（Meiji Co., Ltd.）に帰属します。社内向け営業支援ツールのプロトタイプ用途に限り使用しています。
