@@ -59,6 +59,12 @@ function ProductIllustration({ product, size }: { product: Product; size: number
           {icon}
         </text>
       </g>
+      {/* 実写ではないことを明示（小さいサムネイルでは省略） */}
+      {size >= 100 && (
+        <text x="65" y="148" textAnchor="middle" fontSize="7.5" fontWeight="700" fill="#9a9299">
+          ※イメージ
+        </text>
+      )}
     </svg>
   )
 }

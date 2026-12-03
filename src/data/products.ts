@@ -16,7 +16,7 @@ import type { Product } from '../types'
 export const PRODUCTS: Product[] = [
   {
     id: 'r1_drink',
-    name: '明治プロビオヨーグルトR-1 ドリンクタイプ',
+    name: '明治プロビオヨーグルトR-1 ドリンクタイプEX（宅配専用）',
     line: '明治プロビオヨーグルト',
     category: '乳酸菌飲料',
     packageType: 'drink_bottle',
@@ -44,7 +44,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'r1_light',
-    name: '明治プロビオヨーグルトR-1 ドリンク 砂糖0（ゼロ）',
+    name: '明治プロビオヨーグルトR-1 ドリンクタイプ 低糖・低カロリー',
     line: '明治プロビオヨーグルト',
     category: '乳酸菌飲料',
     packageType: 'drink_bottle',
@@ -54,10 +54,10 @@ export const PRODUCTS: Product[] = [
     unit: '1本',
     catchcopy: '体調管理も、甘さ・カロリーも気になる方へ。',
     description:
-      'R-1乳酸菌はそのままに、砂糖を使用せずカロリーを抑えたタイプ。体重や糖分が気になる方でも、体調管理の習慣を無理なく続けられます。',
+      'R-1乳酸菌はそのままに、糖分とカロリーを抑えたタイプ。体重や糖分が気になる方でも、体調管理の習慣を無理なく続けられます。',
     features: [
       '1073R-1乳酸菌を使用',
-      '砂糖不使用・カロリーひかえめ',
+      '低糖・低カロリー',
       '甘さや糖分が気になる方の毎日ケアに',
     ],
     nutrition: [
@@ -71,7 +71,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'lg21_drink',
-    name: '明治プロビオヨーグルトLG21 ドリンクタイプ',
+    name: '明治プロビオヨーグルトLG21 ドリンクタイプEX（宅配専用）',
     line: '明治プロビオヨーグルト',
     category: '乳酸菌飲料',
     packageType: 'drink_bottle',
@@ -277,12 +277,12 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'nomu_yogurt',
-    name: '明治ブルガリアのむヨーグルト',
+    name: '明治ブルガリアのむヨーグルトLB81',
     line: '明治ブルガリアヨーグルト',
     category: '乳酸菌飲料',
     packageType: 'drink_bottle',
     color: '#0b5aa2',
-    volume: '112g',
+    volume: '120g',
     price: 130,
     unit: '1本',
     catchcopy: '子どもから大人まで、家族の腸活習慣に。',
