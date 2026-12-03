@@ -29,14 +29,6 @@ export const CONCERNS: Record<ConcernId, Concern> = {
     color: '#2f8fbf',
     description: '胃の調子や不快感が気になる方、胃をいたわりたい方に。',
   },
-  uric_acid: {
-    id: 'uric_acid',
-    label: '尿酸値・プリン体',
-    short: '尿酸ケア',
-    icon: '🧪',
-    color: '#7a5cc0',
-    description: '健康診断の数値や食生活でプリン体が気になる方に。',
-  },
   calcium: {
     id: 'calcium',
     label: '骨・カルシウム',
@@ -108,7 +100,6 @@ export const CONCERN_ORDER: ConcernId[] = [
   'immunity',
   'gut',
   'stomach',
-  'uric_acid',
   'calcium',
   'protein',
   'senior_nutrition',

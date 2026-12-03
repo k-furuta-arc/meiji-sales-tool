@@ -8,7 +8,6 @@ export type ConcernId =
   | 'immunity' // 免疫・体調管理
   | 'gut' // 腸内環境・お通じ
   | 'stomach' // 胃の健康
-  | 'uric_acid' // 尿酸値・プリン体
   | 'calcium' // 骨・カルシウム
   | 'protein' // たんぱく質・筋力
   | 'senior_nutrition' // シニアの栄養補給

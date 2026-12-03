@@ -65,13 +65,11 @@ export function buildNeedWeights(answers: Answers): Record<ConcernId, number> {
       break
     case '40s':
       add('immunity', 0.25)
-      add('uric_acid', 0.15)
       add('diet', 0.15)
       break
     case '50s':
       add('immunity', 0.25)
       add('calcium', 0.2)
-      add('uric_acid', 0.15)
       break
     case '60s':
       add('senior_nutrition', 0.4)
@@ -113,10 +111,7 @@ export function buildNeedWeights(answers: Answers): Record<ConcernId, number> {
     add('gut', 0.2)
   }
   if (alcohol === 'daily') {
-    add('uric_acid', 0.35)
     add('stomach', 0.25)
-  } else if (alcohol === 'sometimes') {
-    add('uric_acid', 0.1)
   }
 
   // 6) 食習慣
@@ -151,7 +146,6 @@ const NEED_PHRASE: Record<ConcernId, string> = {
   immunity: '免疫・体調管理を意識する',
   gut: '腸内環境を整えたい',
   stomach: '胃をいたわりたい',
-  uric_acid: '尿酸値・プリン体が気になる',
   calcium: '骨の健康を守りたい',
   protein: 'からだづくりに取り組む',
   senior_nutrition: 'しっかり栄養を摂りたい',
@@ -199,7 +193,7 @@ function lifestyleNotes(answers: Answers): string[] {
   if (one(answers, 'meal') === 'irregular')
     notes.push('食事が不規則になりがち。手軽に栄養を補える習慣を。')
   if (one(answers, 'alcohol') === 'daily')
-    notes.push('飲酒頻度が高め。尿酸値や胃のケアも視野に。')
+    notes.push('飲酒頻度が高め。胃のケアも視野に。')
   if (one(answers, 'dairy') === 'rarely')
     notes.push('乳製品が不足しがち。カルシウム・たんぱく質を補いたい。')
   if (one(answers, 'breakfast') === 'rarely' || one(answers, 'breakfast') === 'sometimes')
