@@ -16,8 +16,8 @@ export function Confirmation({ orderNo, customer, cart, onRestart }: Props) {
   const total = items.reduce((s, x) => s + (x.product ? x.product.price * x.qty : 0), 0)
 
   return (
-    <div className="confirm">
-      <div className="confirm__check">✓</div>
+    <div className="done">
+      <div className="done__check">✓</div>
       <h2>お申込みを受け付けました</h2>
       <p>
         ありがとうございます。お申込み内容を確定しました。担当者より、お届け開始日について改めてご連絡いたします。
@@ -27,7 +27,7 @@ export function Confirmation({ orderNo, customer, cart, onRestart }: Props) {
         <h4>お申込み内容</h4>
         <dl>
           <dt>受付番号</dt>
-          <dd>{orderNo}</dd>
+          <dd className="tnum">{orderNo}</dd>
           <dt>お名前</dt>
           <dd>{customer.name || '—'} 様</dd>
           <dt>お届け先</dt>
@@ -36,7 +36,7 @@ export function Confirmation({ orderNo, customer, cart, onRestart }: Props) {
             {customer.address || '—'}
           </dd>
           <dt>お電話</dt>
-          <dd>{customer.phone || '—'}</dd>
+          <dd className="tnum">{customer.phone || '—'}</dd>
           {customer.deliveryDay && (
             <>
               <dt>お届け曜日</dt>

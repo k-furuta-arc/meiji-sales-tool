@@ -4,6 +4,7 @@ import type {
   ComboSuggestion,
   Concern,
   ConcernId,
+  HealthProfile,
   Persona,
   Product,
   Recommendation,
@@ -11,6 +12,7 @@ import type {
 import { PRODUCTS, getProduct } from '../data/products'
 import { CONCERNS } from '../data/concerns'
 import { analyze, buildNeedWeights, rankConcerns } from './persona'
+import { computeHealthProfile } from './health'
 
 const AGE_LABEL: Record<string, string> = {
   child: '12歳以下',
@@ -228,15 +230,17 @@ export function buildCombos(answers: Answers, recs: Recommendation[]): ComboSugg
 
 export interface RecommendationResult {
   persona: Persona
+  health: HealthProfile
   recommendations: Recommendation[]
   combos: ComboSuggestion[]
 }
 
-/** ヒアリング回答から、分析・レコメンド・組合せをまとめて算出 */
+/** ヒアリング回答から、分析・健康傾向・レコメンド・組合せをまとめて算出 */
 export function getResults(answers: Answers): RecommendationResult {
   const recommendations = scoreProducts(answers)
   return {
     persona: analyze(answers),
+    health: computeHealthProfile(answers),
     recommendations,
     combos: buildCombos(answers, recommendations),
   }

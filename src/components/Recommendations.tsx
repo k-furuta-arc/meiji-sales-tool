@@ -3,6 +3,7 @@ import type { Cart } from '../App'
 import type { RecommendationResult } from '../logic/recommend'
 import { getProduct } from '../data/products'
 import { ProductImage } from './ProductImage'
+import { useCountUp } from '../hooks/useCountUp'
 
 interface Props {
   results: RecommendationResult
@@ -27,19 +28,20 @@ export function Recommendations({
   onProceed,
   onBack,
 }: Props) {
-  const { recommendations, combos } = results
+  const { recommendations, combos, health } = results
   const top = recommendations.slice(0, 6)
 
   return (
-    <div className="stack-lg">
+    <div className="stack">
       <div>
-        <div className="section-title">
-          <span className="eyebrow">🎁 おすすめ商品</span>
+        <div className="sec-head">
+          <span className="eyebrow">おすすめ商品</span>
+          <h2>
+            「{health.focus.label}」をはじめ、傾向に合わせた{top.length}商品
+          </h2>
+          <p>ヒアリング結果とのマッチ度順にご提案します。「詳しく見る」で特長をご確認いただけます。</p>
         </div>
-        <p className="section-sub">
-          ヒアリング結果との<strong>マッチ度順</strong>にご提案します。気になる商品は「詳しく見る」で特長をご確認いただけます。
-        </p>
-        <div className="product-grid">
+        <div className="pgrid">
           {top.map((rec, i) => (
             <ProductCard
               key={rec.product.id}
@@ -54,13 +56,12 @@ export function Recommendations({
       </div>
 
       {combos.length > 0 && (
-        <div className="reco-block">
-          <div className="section-title">
-            <span className="eyebrow">✨ おすすめの組合せ</span>
+        <div>
+          <div className="sec-head">
+            <span className="eyebrow">おすすめの組合せ</span>
+            <h2>目的に合わせた続けやすいセット</h2>
+            <p>まとめてカートに追加できます。</p>
           </div>
-          <p className="section-sub">
-            目的に合わせた続けやすいセットです。まとめてカートに追加できます。
-          </p>
           <div style={{ display: 'grid', gap: 14 }}>
             {combos.map((combo) => (
               <ComboCard key={combo.id} combo={combo} onAdd={() => onAddCombo(combo.productIds)} />
@@ -69,7 +70,7 @@ export function Recommendations({
         </div>
       )}
 
-      <div className="hearing__nav">
+      <div className="nav">
         <button className="btn btn--ghost" onClick={onBack}>
           ← 分析にもどる
         </button>
@@ -77,10 +78,10 @@ export function Recommendations({
 
       <div className="cartbar">
         <div className="cartbar__info">
-          <b>{cartCount}点</b>
+          <b className="tnum">{cartCount}点</b>
           <span>選択中 ・ 合計 ¥{cartTotal.toLocaleString()}（税込・参考）</span>
         </div>
-        <span className="spacer" />
+        <span className="sp" />
         <button className="btn btn--primary" onClick={onProceed} disabled={cartCount === 0}>
           お申込みへ進む →
         </button>
@@ -106,9 +107,13 @@ function ProductCard({
   return (
     <article className="pcard">
       <div className="pcard__media">
-        {rank <= 3 && <span className="pcard__rank">おすすめ #{rank}</span>}
-        {product.badge && <span className="pcard__badge">{product.badge}</span>}
-        <ProductImage product={product} size={118} />
+        {rank <= 3 && (
+          <span className="rank">
+            おすすめ <span className="tnum">#{rank}</span>
+          </span>
+        )}
+        {product.badge && <span className="pbadge">{product.badge}</span>}
+        <ProductImage product={product} size={148} />
       </div>
       <div className="pcard__body">
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
@@ -127,16 +132,16 @@ function ProductCard({
           ))}
         </div>
         <div className="pcard__foot">
-          <div className="pcard__price">
+          <div className="price">
             <b>¥{product.price.toLocaleString()}</b>
             <br />
             {product.unit}・{product.volume}
           </div>
-          <button className="pcard__detail-btn" onClick={onDetail}>
+          <button className="linkbtn" onClick={onDetail}>
             詳しく見る
           </button>
           <button
-            className={`pick-btn${picked ? ' is-picked' : ''}`}
+            className={`pickbtn${picked ? ' is-on' : ''}`}
             onClick={onTogglePick}
             aria-pressed={picked}
           >
@@ -149,15 +154,18 @@ function ProductCard({
 }
 
 function ScoreRing({ score }: { score: number }) {
-  const color = score >= 80 ? '#e60027' : score >= 60 ? '#e08a00' : '#8b93a1'
+  const v = useCountUp(score, 900)
+  const color = score >= 80 ? '#e60027' : score >= 60 ? '#d08a1a' : '#9a9299'
   return (
     <div
-      className="score"
-      style={{ background: `conic-gradient(${color} ${score * 3.6}deg, #eceef2 0)` }}
+      className="ring"
+      style={{ background: `conic-gradient(${color} ${v * 3.6}deg, #efe9e4 0)` }}
       title={`マッチ度 ${score}%`}
     >
-      <div className="score__inner">
-        <b>{score}</b>
+      <div className="ring__in">
+        <b className="tnum" style={{ color }}>
+          {v}
+        </b>
         <span>マッチ</span>
       </div>
     </div>
@@ -176,7 +184,9 @@ function ComboCard({ combo, onAdd }: { combo: ComboSuggestion; onAdd: () => void
       <div className="combo__items">
         {products.map((p) => (
           <div className="combo__item" key={p.id}>
-            <ProductImage product={p} size={40} />
+            <div className="thumb">
+              <ProductImage product={p} size={44} />
+            </div>
             <div style={{ minWidth: 0 }}>
               <small>{p.category}</small>
               <b>{p.name}</b>

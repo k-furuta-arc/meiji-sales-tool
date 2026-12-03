@@ -1,15 +1,36 @@
+import { useState } from 'react'
 import type { ConcernId, Product } from '../types'
 import { CONCERNS } from '../data/concerns'
+import { productImageSrc } from '../data/productImages'
 
 /**
- * 商品イラスト（容器タイプ別のオリジナルSVG）。
- * ⚠️ 実運用では、この差し替え可能なプレースホルダーを
- *    公式の商品画像に置き換えてください。
+ * 商品ビジュアル。
+ * 実画像（productImages.ts または product.image）が指定されていれば <img> で表示し、
+ * 未指定・読み込み失敗時は容器タイプ別のSVGイラストに自動フォールバックする。
  */
 export function ProductImage({ product, size = 130 }: { product: Product; size?: number }) {
+  const [failed, setFailed] = useState(false)
+  const src = productImageSrc(product.id, product.image)
+
+  if (src && !failed) {
+    return (
+      <img
+        src={src}
+        alt={product.name}
+        loading="lazy"
+        onError={() => setFailed(true)}
+        style={{ maxWidth: '100%', maxHeight: size, objectFit: 'contain', display: 'block' }}
+      />
+    )
+  }
+  return <ProductIllustration product={product} size={size} />
+}
+
+/** 容器タイプ別のオリジナルSVGイラスト（フォールバック / 既定ビジュアル） */
+function ProductIllustration({ product, size }: { product: Product; size: number }) {
   const c = product.color
   const icon = dominantIcon(product)
-  const h = size * 1.18
+  const h = size * 1.16
 
   return (
     <svg
@@ -18,32 +39,26 @@ export function ProductImage({ product, size = 130 }: { product: Product; size?:
       viewBox="0 0 130 150"
       role="img"
       aria-label={`${product.name} のイメージ`}
-      style={{ display: 'block' }}
+      style={{ display: 'block', maxWidth: '100%' }}
     >
       <defs>
         <linearGradient id={`g-${product.id}`} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor={c} />
-          <stop offset="1" stopColor={shade(c, -18)} />
+          <stop offset="1" stopColor={shade(c, -16)} />
         </linearGradient>
         <filter id={`s-${product.id}`} x="-20%" y="-20%" width="140%" height="140%">
-          <feDropShadow dx="0" dy="3" stdDeviation="3" floodColor="#1a1f2b" floodOpacity="0.14" />
+          <feDropShadow dx="0" dy="3" stdDeviation="3.2" floodColor="#1a1f2b" floodOpacity="0.13" />
         </filter>
       </defs>
-      <ellipse cx="65" cy="140" rx="34" ry="6" fill="#000" opacity="0.08" />
+      <ellipse cx="65" cy="140" rx="33" ry="6" fill="#000" opacity="0.07" />
       <g filter={`url(#s-${product.id})`}>{shape(product, c)}</g>
-      <Sticker icon={icon} color={c} />
+      <g>
+        <circle cx="96" cy="34" r="15" fill="#fff" stroke={c} strokeWidth="2" />
+        <text x="96" y="34" textAnchor="middle" dominantBaseline="central" fontSize="15">
+          {icon}
+        </text>
+      </g>
     </svg>
-  )
-}
-
-function Sticker({ icon, color }: { icon: string; color: string }) {
-  return (
-    <g>
-      <circle cx="96" cy="34" r="15" fill="#fff" stroke={color} strokeWidth="2" />
-      <text x="96" y="34" textAnchor="middle" dominantBaseline="central" fontSize="15">
-        {icon}
-      </text>
-    </g>
   )
 }
 
@@ -54,21 +69,11 @@ function dominantIcon(product: Product): string {
   return CONCERNS[top].icon
 }
 
-function brandLabel(g: string) {
+function brandLabel(fill: string) {
   return (
-    <g>
-      <text
-        x="65"
-        y="88"
-        textAnchor="middle"
-        fontSize="10"
-        fontWeight="800"
-        fill={g}
-        letterSpacing="0.5"
-      >
-        meiji
-      </text>
-    </g>
+    <text x="65" y="88" textAnchor="middle" fontSize="10" fontWeight="800" fill={fill} letterSpacing="0.5">
+      meiji
+    </text>
   )
 }
 
@@ -86,7 +91,7 @@ function shape(p: Product, c: string) {
             strokeWidth="1.5"
           />
           <rect x="44" y="60" width="42" height="40" fill={g} />
-          <rect x="44" y="60" width="42" height="7" fill={shade(c, -14)} />
+          <rect x="44" y="60" width="42" height="7" fill={shade(c, -12)} />
           {brandLabel('#fff')}
         </g>
       )

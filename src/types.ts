@@ -105,6 +105,41 @@ export interface Product {
   claimType?: string
   claimNote?: string
   badge?: string
+  /**
+   * 実商品画像のURL または ローカルパス（例: '/products/r1.png'）。
+   * 指定すると <img> として表示され、未指定・読込失敗時はSVGイラストにフォールバック。
+   * 一元管理する場合は src/data/productImages.ts を利用。
+   */
+  image?: string
+}
+
+// ---- 健康・生活習慣プロファイル（レーダーチャート用） ----
+
+export type HealthAxisId =
+  | 'immunity'
+  | 'gut'
+  | 'nutrition'
+  | 'protein'
+  | 'vitality'
+  | 'sleep'
+
+export interface HealthAxis {
+  id: HealthAxisId
+  label: string
+  short: string
+  /** 0〜100（高いほど良好・充実） */
+  score: number
+  color: string
+  /** 所見の一言コメント */
+  note: string
+}
+
+export interface HealthProfile {
+  axes: HealthAxis[]
+  /** 総合スコア（0〜100） */
+  overall: number
+  /** 最も伸びしろのある軸（サポート余地） */
+  focus: HealthAxis
 }
 
 // ---- レコメンド結果 ----

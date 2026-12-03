@@ -46,25 +46,26 @@ export function ApplicationForm({
   }
 
   return (
-    <div className="stack-lg">
-      <div className="section-title">
-        <span className="eyebrow">📝 お申込み</span>
+    <div className="stack">
+      <div className="sec-head">
+        <span className="eyebrow">お申込み</span>
       </div>
 
-      {/* 申込商品 */}
-      <div className="card order-summary">
-        <h3 style={{ fontSize: 15, fontWeight: 800, marginBottom: 12 }}>ご希望の商品</h3>
+      <div className="card order">
+        <div className="card__head" style={{ padding: '0 0 10px' }}>
+          <h3>ご希望の商品</h3>
+        </div>
         {items.length === 0 && (
           <p className="muted" style={{ fontSize: 13 }}>
             商品が選択されていません。おすすめ画面で商品をお選びください。
           </p>
         )}
         {items.map(({ product, qty }) => (
-          <div className="order-line" key={product.id}>
-            <div style={{ width: 44, flexShrink: 0 }}>
-              <ProductImage product={product} size={44} />
+          <div className="oline" key={product.id}>
+            <div className="oline__thumb">
+              <ProductImage product={product} size={46} />
             </div>
-            <div className="order-line__name">
+            <div className="oline__name">
               <b>{product.name}</b>
               <small>
                 {product.volume}・¥{product.price.toLocaleString()} / {product.unit}
@@ -79,41 +80,36 @@ export function ApplicationForm({
                 ＋
               </button>
             </div>
-            <div style={{ width: 74, textAlign: 'right', fontWeight: 800, fontSize: 13.5 }}>
-              ¥{(product.price * qty).toLocaleString()}
-            </div>
-            <button className="order-remove" onClick={() => onRemove(product.id)}>
+            <div className="oprice">¥{(product.price * qty).toLocaleString()}</div>
+            <button className="oremove" onClick={() => onRemove(product.id)}>
               削除
             </button>
           </div>
         ))}
         {items.length > 0 && (
-          <div className="order-total">
-            <span>合計（税込・参考）</span>
-            <span className="spacer" />
+          <div className="ototal">
+            <span style={{ fontSize: 13, fontWeight: 700 }}>合計（税込・参考）</span>
+            <span className="sp" />
             <b>¥{total.toLocaleString()}</b>
           </div>
         )}
       </div>
 
-      {/* お客様情報 */}
       <div className="card" style={{ padding: 22 }}>
-        <h3 style={{ fontSize: 15, fontWeight: 800, marginBottom: 16 }}>お客様情報</h3>
-        <div className="form-grid">
+        <div className="card__head" style={{ padding: '0 0 16px' }}>
+          <h3>お客様情報</h3>
+        </div>
+        <div className="fgrid">
           <Field label="お名前" required error={showErrors ? errors.name : undefined}>
             <input
               value={customer.name}
               onChange={(e) => set({ name: e.target.value })}
               placeholder="明治 花子"
-              className={showErrors && errors.name ? 'is-invalid' : ''}
+              className={showErrors && errors.name ? 'is-bad' : ''}
             />
           </Field>
           <Field label="フリガナ">
-            <input
-              value={customer.kana}
-              onChange={(e) => set({ kana: e.target.value })}
-              placeholder="メイジ ハナコ"
-            />
+            <input value={customer.kana} onChange={(e) => set({ kana: e.target.value })} placeholder="メイジ ハナコ" />
           </Field>
           <Field label="郵便番号">
             <input
@@ -129,7 +125,7 @@ export function ApplicationForm({
               onChange={(e) => set({ phone: e.target.value })}
               placeholder="090-1234-5678"
               inputMode="tel"
-              className={showErrors && errors.phone ? 'is-invalid' : ''}
+              className={showErrors && errors.phone ? 'is-bad' : ''}
             />
           </Field>
           <Field label="ご住所" required full error={showErrors ? errors.address : undefined}>
@@ -137,7 +133,7 @@ export function ApplicationForm({
               value={customer.address}
               onChange={(e) => set({ address: e.target.value })}
               placeholder="東京都千代田区丸の内2-1-1"
-              className={showErrors && errors.address ? 'is-invalid' : ''}
+              className={showErrors && errors.address ? 'is-bad' : ''}
             />
           </Field>
           <Field label="メールアドレス" error={showErrors ? errors.email : undefined}>
@@ -146,14 +142,11 @@ export function ApplicationForm({
               onChange={(e) => set({ email: e.target.value })}
               placeholder="example@example.com"
               inputMode="email"
-              className={showErrors && errors.email ? 'is-invalid' : ''}
+              className={showErrors && errors.email ? 'is-bad' : ''}
             />
           </Field>
           <Field label="ご希望のお届け曜日">
-            <select
-              value={customer.deliveryDay}
-              onChange={(e) => set({ deliveryDay: e.target.value })}
-            >
+            <select value={customer.deliveryDay} onChange={(e) => set({ deliveryDay: e.target.value })}>
               <option value="">選択してください</option>
               {DELIVERY_DAYS.map((d) => (
                 <option key={d} value={d}>
@@ -163,11 +156,7 @@ export function ApplicationForm({
             </select>
           </Field>
           <Field label="開始希望日">
-            <input
-              type="date"
-              value={customer.startDate}
-              onChange={(e) => set({ startDate: e.target.value })}
-            />
+            <input type="date" value={customer.startDate} onChange={(e) => set({ startDate: e.target.value })} />
           </Field>
           <Field label="ご要望・ご連絡事項" full>
             <textarea
@@ -184,11 +173,11 @@ export function ApplicationForm({
         「上記内容で申し込む」を押すと、お申込み内容が確定します（本デモでは実際の送信は行われません）。
       </p>
 
-      <div className="hearing__nav">
+      <div className="nav">
         <button className="btn btn--ghost" onClick={onBack}>
           ← 商品を見直す
         </button>
-        <span className="spacer" />
+        <span className="sp" />
         <button className="btn btn--primary btn--lg" onClick={handleSubmit}>
           上記内容で申し込む →
         </button>

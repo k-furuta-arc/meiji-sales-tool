@@ -57,26 +57,17 @@ export function App() {
     setScreen('analysis')
   }
 
-  // カート操作
-  const addToCart = (id: string, qty = 1) =>
-    setCart((c) => ({ ...c, [id]: (c[id] ?? 0) + qty }))
+  const addToCart = (id: string, qty = 1) => setCart((c) => ({ ...c, [id]: (c[id] ?? 0) + qty }))
   const togglePick = (id: string) =>
     setCart((c) => {
-      if (c[id]) {
-        const next = { ...c }
-        delete next[id]
-        return next
-      }
+      if (c[id]) return removeKey(c, id)
       return { ...c, [id]: 1 }
     })
   const setQty = (id: string, qty: number) =>
     setCart((c) => (qty <= 0 ? removeKey(c, id) : { ...c, [id]: qty }))
   const removeFromCart = (id: string) => setCart((c) => removeKey(c, id))
 
-  const cartCount = useMemo(
-    () => Object.values(cart).reduce((a, b) => a + b, 0),
-    [cart],
-  )
+  const cartCount = useMemo(() => Object.values(cart).reduce((a, b) => a + b, 0), [cart])
   const cartTotal = useMemo(
     () =>
       Object.entries(cart).reduce((sum, [id, q]) => {
@@ -87,8 +78,7 @@ export function App() {
   )
 
   const submitOrder = () => {
-    // 実運用ではここで申込APIやフォーム送信に接続する。
-    // 現時点では申込内容を確定し、確認画面を表示する。
+    // 実運用ではここで申込API・フォーム送信へ接続する（送信データは組み立て済み）。
     const payload = { customer, items: cart, answers }
     // eslint-disable-next-line no-console
     console.info('[申込データ] 送信先を接続してください:', payload)
@@ -98,68 +88,86 @@ export function App() {
 
   return (
     <div className="app">
-      <header className="app__header">
-        <div className="app__header-inner">
-          <span className="logo">
-            <span className="logo__mark">明</span>
-            <span className="logo__text">
+      <header className="hdr">
+        <div className="hdr__in">
+          <span className="brand">
+            <span className="brand__mark">明</span>
+            <span className="brand__txt">
               <b>明治の宅配 レコメンドナビ</b>
-              <span>おすすめ商品ご提案ツール</span>
+              <span>HEALTH RECOMMENDATION</span>
             </span>
           </span>
-          <span className="app__header-spacer" />
+          <span className="hdr__sp" />
           {screen !== 'welcome' && (
-            <button className="header-restart" onClick={restart}>
+            <button className="ghostbtn" onClick={restart}>
               最初から
             </button>
           )}
         </div>
       </header>
 
-      <main className="app__main">
-        {screen === 'welcome' && <Welcome onStart={startHearing} />}
+      <main className="main">
+        {screen === 'welcome' && (
+          <div className="screen" key="welcome">
+            <Welcome onStart={startHearing} />
+          </div>
+        )}
 
         {screen === 'hearing' && (
-          <Hearing
-            initialAnswers={answers}
-            onComplete={completeHearing}
-            onCancel={() => setScreen('welcome')}
-          />
+          <div className="screen" key="hearing">
+            <Hearing
+              initialAnswers={answers}
+              onComplete={completeHearing}
+              onCancel={() => setScreen('welcome')}
+            />
+          </div>
         )}
 
         {screen === 'analysis' && results && (
-          <Analysis persona={results.persona} onNext={() => setScreen('reco')} />
+          <div className="screen" key="analysis">
+            <Analysis
+              persona={results.persona}
+              health={results.health}
+              onNext={() => setScreen('reco')}
+            />
+          </div>
         )}
 
         {screen === 'reco' && results && (
-          <Recommendations
-            results={results}
-            cart={cart}
-            cartCount={cartCount}
-            cartTotal={cartTotal}
-            onTogglePick={togglePick}
-            onAddCombo={(ids) => ids.forEach((id) => addToCart(id, 1))}
-            onDetail={setDetail}
-            onProceed={() => setScreen('form')}
-            onBack={() => setScreen('analysis')}
-          />
+          <div className="screen" key="reco">
+            <Recommendations
+              results={results}
+              cart={cart}
+              cartCount={cartCount}
+              cartTotal={cartTotal}
+              onTogglePick={togglePick}
+              onAddCombo={(ids) => ids.forEach((id) => addToCart(id, 1))}
+              onDetail={setDetail}
+              onProceed={() => setScreen('form')}
+              onBack={() => setScreen('analysis')}
+            />
+          </div>
         )}
 
         {screen === 'form' && (
-          <ApplicationForm
-            cart={cart}
-            customer={customer}
-            onCustomerChange={setCustomer}
-            onQty={setQty}
-            onRemove={removeFromCart}
-            onBack={() => setScreen('reco')}
-            onSubmit={submitOrder}
-            total={cartTotal}
-          />
+          <div className="screen" key="form">
+            <ApplicationForm
+              cart={cart}
+              customer={customer}
+              total={cartTotal}
+              onCustomerChange={setCustomer}
+              onQty={setQty}
+              onRemove={removeFromCart}
+              onBack={() => setScreen('reco')}
+              onSubmit={submitOrder}
+            />
+          </div>
         )}
 
         {screen === 'done' && (
-          <Confirmation orderNo={orderNo} customer={customer} cart={cart} onRestart={restart} />
+          <div className="screen" key="done">
+            <Confirmation orderNo={orderNo} customer={customer} cart={cart} onRestart={restart} />
+          </div>
         )}
       </main>
 
@@ -172,10 +180,11 @@ export function App() {
         />
       )}
 
-      <footer className="app__footer">
-        <div className="app__footer-inner">
-          ※本ツールはヒアリング内容に基づくご提案の補助を目的としたデモです。掲載の商品名・価格・容量・栄養成分・機能性表示等はサンプルであり、
-          実際の内容とは異なる場合があります。ご提案・お申込みの際は必ず最新の公式情報をご確認ください。
+      <footer className="ftr">
+        <div className="ftr__in">
+          ※本ツールはヒアリング内容に基づくご提案の補助を目的としたデモです。掲載の商品名・価格・容量・栄養成分・
+          機能性表示・画像等はサンプルであり、実際の内容とは異なる場合があります。商品画像は実画像URL／ファイルを
+          設定すると自動表示されます（未設定時はイラスト表示）。ご提案・お申込みの際は必ず最新の公式情報をご確認ください。
         </div>
       </footer>
     </div>

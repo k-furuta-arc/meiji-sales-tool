@@ -10,7 +10,6 @@ interface Props {
 }
 
 export function ProductDetail({ product, picked, onTogglePick, onClose }: Props) {
-  // ESCキーで閉じる
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose()
@@ -20,13 +19,16 @@ export function ProductDetail({ product, picked, onTogglePick, onClose }: Props)
   }, [onClose])
 
   return (
-    <div className="modal-overlay" onClick={onClose}>
+    <div className="ov" onClick={onClose}>
       <div className="modal" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true">
-        <div className="modal__hero" style={{ background: `linear-gradient(180deg,#fff,${product.color}14)` }}>
+        <div
+          className="modal__hero"
+          style={{ background: `radial-gradient(120% 90% at 50% 8%, #fff, ${product.color}12)` }}
+        >
           <button className="modal__close" onClick={onClose} aria-label="閉じる">
             ✕
           </button>
-          <ProductImage product={product} size={180} />
+          <ProductImage product={product} size={190} />
         </div>
 
         <div className="modal__body">
@@ -38,7 +40,7 @@ export function ProductDetail({ product, picked, onTogglePick, onClose }: Props)
           <p className="modal__copy">{product.catchcopy}</p>
           <p className="modal__desc">{product.description}</p>
 
-          <ul className="feature-list">
+          <ul className="feat">
             {product.features.map((f, i) => (
               <li key={i}>
                 <span className="tick">✓</span>
@@ -50,7 +52,7 @@ export function ProductDetail({ product, picked, onTogglePick, onClose }: Props)
           {product.nutrition.length > 0 && (
             <div className="nutri">
               {product.nutrition.map((n, i) => (
-                <div className="nutri__cell" key={i}>
+                <div className="nutri__c" key={i}>
                   <small>{n.label}</small>
                   <b>{n.value}</b>
                 </div>
@@ -58,7 +60,7 @@ export function ProductDetail({ product, picked, onTogglePick, onClose }: Props)
             </div>
           )}
 
-          <div className="modal__meta">
+          <div className="metarow">
             <div>
               内容量 <b>{product.volume}</b>
             </div>
@@ -72,16 +74,14 @@ export function ProductDetail({ product, picked, onTogglePick, onClose }: Props)
             )}
           </div>
 
-          {product.claimNote && <div className="claim-note">{product.claimNote}</div>}
+          {product.claimNote && <div className="claim">{product.claimNote}</div>}
 
-          <div className="modal__cta">
-            <button
-              className={`btn ${picked ? 'btn--ghost' : 'btn--primary'} btn--block`}
-              onClick={onTogglePick}
-            >
-              {picked ? '✓ 選択中（タップで解除）' : '＋ この商品を選ぶ'}
-            </button>
-          </div>
+          <button
+            className={`btn ${picked ? 'btn--ghost' : 'btn--primary'} btn--block`}
+            onClick={onTogglePick}
+          >
+            {picked ? '✓ 選択中（タップで解除）' : '＋ この商品を選ぶ'}
+          </button>
         </div>
       </div>
     </div>
